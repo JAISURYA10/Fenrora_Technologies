@@ -1,0 +1,24 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "Fenrora Technologies",
+    "identifier": "https://fenrora.com",
+    "documentationUrl": "https://fenrora.com/about",
+    "logoUrl": "https://fenrora.com/images/fenrora-logo-fav-icon.png"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:fenrora.com:company-website",
+      "displayName": "Fenrora Technologies website",
+      "type": "text/html",
+      "url": "https://fenrora.com",
+      "description": "Fenrora Technologies designs and develops software, electronics, embedded systems, and mechanical engineering solutions.",
+      "representativeQueries": [
+        "What software and engineering services does Fenrora provide?",
+        "Show me Fenrora projects and how to contact the team."
+      ],
+      "capabilities": ["Software development", "Electronics and embedded systems", "Mechanical design", "Project enquiries"],
+      "tags": ["engineering", "software", "electronics", "prototyping"]
+    }
+  ]
+}

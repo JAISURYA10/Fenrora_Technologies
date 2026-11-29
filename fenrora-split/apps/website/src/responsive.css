@@ -36,6 +36,48 @@ svg {
 .project-card:hover { transform: perspective(1000px) translateY(-8px) rotateX(1.2deg); }
 .project-card-body { transform: translateZ(8px); }
 
+/* Strengthen small text contrast for Lighthouse and low-vision readability. */
+.eyebrow:not(.eyebrow-light) { color: #08649b; }
+.text-link { color: #076da7; }
+.service-index { color: #718095; }
+.process-step > b { color: #0b6d99; }
+.capability-intro p,
+.project-card p,
+.process-step p,
+.value-card p { color: #536579; }
+.contact-method small,
+.form-disclaimer { color: #637187; }
+.footer-bottom { color: #91a0b2; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.route-skeleton { min-height: 100vh; }
+.route-skeleton .page-hero { min-height: 310px; display: flex; align-items: center; }
+.route-skeleton .section { min-height: 560px; }
+.skeleton-line,
+.skeleton-grid > span { display: block; border-radius: 9px; background: rgba(255,255,255,.12); }
+.skeleton-eyebrow { width: 145px; height: 11px; margin-bottom: 24px; }
+.skeleton-title { width: min(660px, 85%); height: clamp(36px, 5vw, 58px); margin-bottom: 12px; }
+.skeleton-title-short { width: min(420px, 60%); height: clamp(36px, 5vw, 58px); margin-bottom: 22px; }
+.skeleton-copy { width: min(500px, 75%); height: 16px; }
+.skeleton-copy-short { width: min(390px, 58%); margin-top: 10px; }
+.skeleton-section-title { width: min(360px, 65%); height: 34px; margin-bottom: 32px; background: #e8eef4; }
+.skeleton-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.skeleton-grid > span { height: 190px; background: #eff4f8; border: 1px solid #e6edf3; }
+.capability-skeleton-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 65px; padding: 35px 0 48px; border-bottom: 1px solid #e5ebf2; }
+.capability-skeleton-intro { display: grid; justify-items: start; align-content: start; gap: 14px; }
+.capability-skeleton-intro > span,
+.capability-skeleton-items > span { display: block; border-radius: 8px; background: #eff4f8; }
+.capability-skeleton-intro > span:first-child { width: 52px; height: 52px; background-color: #e8f6fd; }
+.capability-skeleton-intro > span:nth-child(2) { width: 145px; height: 10px; margin-top: 8px; }
+.capability-skeleton-intro > span:nth-child(3) { width: min(290px, 85%); height: 28px; }
+.capability-skeleton-intro > span:nth-child(4) { width: min(360px, 95%); height: 34px; }
+.capability-skeleton-items { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: center; gap: 12px; }
+.capability-skeleton-items > span { min-height: 48px; background: #f5f8fc; border-radius: 8px; }
+.route-skeleton-capabilities .page-hero { min-height: 348px; }
+.route-skeleton-capabilities .section { min-height: 1186px; }
+.skeleton-cta { min-height: 261px; display: flex; align-items: center; }
+.skeleton-cta .skeleton-eyebrow { background: rgba(255,255,255,.2); }
+.skeleton-cta-title { width: min(540px, 72%); height: clamp(30px, 4vw, 42px); margin: 14px 0; background: rgba(255,255,255,.16); }
+
 body {
   overflow-x: hidden;
 }
@@ -132,6 +174,14 @@ body {
   .chip-cpu { top: 100px; right: 0; }
   .chip-3d { bottom: 28px; left: 8px; }
   .hero-note { display: none; }
+  .route-skeleton .page-hero { min-height: 290px; }
+  .route-skeleton .section { min-height: 600px; }
+  .route-skeleton-capabilities .page-hero { min-height: 320px; }
+  .route-skeleton-capabilities .section { min-height: 1186px; }
+  .skeleton-cta { min-height: 261px; }
+  .capability-skeleton-row { grid-template-columns: minmax(0, 1fr); gap: 15px; padding: 28px 0 34px; }
+  .skeleton-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .skeleton-grid > span { height: 125px; }
   .hero-bottom { justify-content: center; gap: 10px 14px; padding: 4px 0 24px; text-align: center; }
 
   .section { padding: clamp(56px, 12vw, 72px) 0; }
@@ -233,6 +283,10 @@ body {
   .footer-grid > div:first-child { grid-column: auto; }
   .footer-bottom { flex-direction: column; gap: 8px; }
   .page-hero { padding: 54px 0; }
+  .route-skeleton .page-hero { min-height: 270px; }
+  .route-skeleton .section { min-height: 560px; }
+  .route-skeleton-capabilities .page-hero { min-height: 300px; }
+  .capability-skeleton-items { grid-template-columns: minmax(0, 1fr); gap: 9px; }
   .page-hero h1 { font-size: clamp(36px, 10vw, 44px); }
   .capability-items { grid-template-columns: minmax(0, 1fr); }
   .values-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }

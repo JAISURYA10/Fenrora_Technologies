@@ -1,11 +1,12 @@
-import React from 'react';
-import { Routes, Route } from 'react-router-dom';
+import React, { lazy, Suspense } from 'react';
+import { Routes, Route, useLocation } from 'react-router-dom';
 import Layout from './components/Layout';
-import Home from './pages/Home';
-import Projects from './pages/Projects';
-import ProjectDetail from './pages/ProjectDetail';
-import Capabilities from './pages/Capabilities';
-import About from './pages/About';
-import Contact from './pages/Contact';
+const Home = lazy(() => import('./pages/Home'));
+const Projects = lazy(() => import('./pages/Projects'));
+const ProjectDetail = lazy(() => import('./pages/ProjectDetail'));
+const Capabilities = lazy(() => import('./pages/Capabilities'));
+const About = lazy(() => import('./pages/About'));
+const Contact = lazy(() => import('./pages/Contact'));
 function NotFound(){return <section className="section"><div className="container empty-state"><h1>Page not found</h1><a className="text-link" href="/">Return home</a></div></section>}
-export default function App(){return <Layout><Routes><Route path="/" element={<Home/>}/><Route path="/projects" element={<Projects/>}/><Route path="/projects/:slug" element={<ProjectDetail/>}/><Route path="/capabilities" element={<Capabilities/>}/><Route path="/about" element={<About/>}/><Route path="/contact" element={<Contact/>}/><Route path="*" element={<NotFound/>}/></Routes></Layout>}
+function RouteSkeleton({path}){const isCapabilities=path.startsWith('/capabilities');return <div className={`route-skeleton ${isCapabilities?'route-skeleton-capabilities':''}`} role="status"><span className="sr-only">Loading page…</span><section className="page-hero" aria-hidden="true"><div className="container"><span className="skeleton-line skeleton-eyebrow"/><span className="skeleton-line skeleton-title"/><span className="skeleton-line skeleton-title-short"/><span className="skeleton-line skeleton-copy"/><span className="skeleton-line skeleton-copy skeleton-copy-short"/></div></section><section className="section" aria-hidden="true"><div className="container">{isCapabilities?<div className="capability-skeleton">{[1,2,3].map((item)=><div className="capability-skeleton-row" key={item}><div className="capability-skeleton-intro"><span/><span/><span/><span/></div><div className="capability-skeleton-items">{[1,2,3,4,5].map((cell)=><span key={cell}/>)}</div></div>)}</div>:<><div className="skeleton-line skeleton-section-title"/><div className="skeleton-grid"><span/><span/><span/></div></>}</div></section>{isCapabilities&&<section className="cta-section skeleton-cta" aria-hidden="true"><div className="container"><span className="skeleton-line skeleton-eyebrow"/><span className="skeleton-line skeleton-cta-title"/><span className="skeleton-line skeleton-copy"/></div></section>}</div>}
+export default function App(){const {pathname}=useLocation();return <Layout><Suspense fallback={<RouteSkeleton path={pathname}/>}><Routes><Route path="/" element={<Home/>}/><Route path="/projects" element={<Projects/>}/><Route path="/projects/:slug" element={<ProjectDetail/>}/><Route path="/capabilities" element={<Capabilities/>}/><Route path="/about" element={<About/>}/><Route path="/contact" element={<Contact/>}/><Route path="*" element={<NotFound/>}/></Routes></Suspense></Layout>}

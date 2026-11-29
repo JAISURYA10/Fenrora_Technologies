@@ -1,0 +1,13 @@
+# Fenrora Technologies
+
+> Fenrora Technologies designs and develops practical software, electronics, embedded systems, and mechanical engineering solutions.
+
+## Website
+- [Home](/)
+- [Projects](/projects)
+- [Capabilities](/capabilities)
+- [About Fenrora](/about)
+- [Contact](/contact)
+
+## What Fenrora does
+Fenrora helps students, creators, founders, and businesses plan and build digital products, intelligent hardware, IoT and embedded systems, CAD designs, and prototypes.

@@ -1,2 +1,2 @@
 import React from 'react';
-export default function Brand({compact=false}){return <a className={`brand ${compact?'brand-compact':''}`} href="/" aria-label="Fenrora Technologies home"><img src="/images/fenrora-logo.jpeg" alt="Fenrora Technologies logo"/><span><b>FENRORA</b><small>TECHNOLOGIES</small></span></a>}
+export default function Brand({compact=false}){return <a className={`brand ${compact?'brand-compact':''}`} href="/" aria-label="Fenrora Technologies home"><img src="/images/fenrora-mark-small.jpg" alt="Fenrora wolf mark" width="96" height="118"/><span><b>FENRORA</b><small>TECHNOLOGIES</small></span></a>}
