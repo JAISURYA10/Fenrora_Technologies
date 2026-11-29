@@ -1,0 +1,2 @@
+import React from 'react';
+export default function Brand({compact=false}){return <a className={`brand ${compact?'brand-compact':''}`} href="/" aria-label="Fenrora Technologies home"><img src="/images/fenrora-logo.jpeg" alt="Fenrora Technologies logo"/><span><b>FENRORA</b><small>TECHNOLOGIES</small></span></a>}
